@@ -182,7 +182,10 @@ export const saveRsvpEvent = createServerFn({ method: "POST" })
     const res = data.id
       ? await supabaseAdmin.from("events").update(row).eq("id", data.id)
       : await supabaseAdmin.from("events").insert(row);
-    if (res.error) return { ok: false, error: "Could not save the event. Please try again." };
+    if (res.error) {
+      console.error("saveRsvpEvent failed", res.error);
+      return { ok: false, error: "Could not save the event. Please try again." };
+    }
     return { ok: true, slug: data.slug };
   });
 
